@@ -75,7 +75,8 @@ export const portfolioProjects = [
     tags: ["Rust", "KDBX", "CLI", "TUI", "iced", "Chrome MV3"],
     repositoryUrl: "https://gitlab.com/tea-LZL/asterisk-vault",
     repositoryLabel: "GitLab",
-    coverImageUrl: "assets/projects/asterisk.png",
+    coverImageUrl: "assets/projects/asterisk-icon.png",
+    gallery: ["assets/projects/asterisk.webp"],
     featured: true,
   },
   {
@@ -88,7 +89,8 @@ export const portfolioProjects = [
     tags: ["Rust", "Tauri", "Svelte 5", "TypeScript", "Arch Linux", "Wayland"],
     repositoryUrl: "https://github.com/tea-LZL/origami",
     repositoryLabel: "GitHub",
-    coverImageUrl: "assets/projects/origami.png",
+    coverImageUrl: "assets/projects/origami-icon.png",
+    gallery: ["assets/projects/origami.webp"],
     featured: true,
   },
   {
@@ -102,7 +104,7 @@ export const portfolioProjects = [
     repositoryUrl: "https://github.com/tea-LZL/buoy",
     repositoryLabel: "GitHub",
     coverImageUrl: "assets/projects/buoy-icon.png",
-    gallery: ["assets/projects/buoy.png"],
+    gallery: ["assets/projects/buoy.webp"],
     featured: false,
   },
   {
@@ -116,7 +118,7 @@ export const portfolioProjects = [
     repositoryUrl:
       "https://github.com/tea-steeping-studio/weathering-with-go-api",
     repositoryLabel: "GitHub",
-    coverImageUrl: "assets/weathering_with_go_api_cover_image.png",
+    coverImageUrl: "assets/weathering_with_go_api_cover_image.webp",
     featured: false,
   },
   {

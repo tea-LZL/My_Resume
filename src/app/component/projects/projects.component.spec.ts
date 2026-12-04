@@ -1,6 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 
 import { portfolioProjects } from "../../data/portfolio.data";
+import { Project } from "../../interfaces/project";
 import { ProjectsComponent } from "./projects.component";
 
 describe("ProjectsComponent", () => {
@@ -32,20 +33,38 @@ describe("ProjectsComponent", () => {
   });
 
   it("falls back to the cover image when a gallery is absent", () => {
-    const asterisk = component.projects.find((project) => project.id === "asterisk");
+    const project: Project = {
+      id: "example",
+      title: "Example",
+      summary: "",
+      description: "",
+      tags: [],
+      repositoryUrl: "https://github.com/example/example",
+      repositoryLabel: "GitHub",
+      coverImageUrl: "assets/projects/example-icon.png",
+      featured: false,
+    };
 
-    expect(asterisk).toBeDefined();
-    expect(component.imagesFor(asterisk!)).toEqual([asterisk!.coverImageUrl]);
+    expect(component.imagesFor(project)).toEqual(["assets/projects/example-icon.png"]);
   });
 
   it("shows the cover before extra gallery images", () => {
-    const buoy = component.projects.find((project) => project.id === "buoy");
+    const project: Project = {
+      id: "example",
+      title: "Example",
+      summary: "",
+      description: "",
+      tags: [],
+      repositoryUrl: "https://github.com/example/example",
+      repositoryLabel: "GitHub",
+      coverImageUrl: "assets/projects/example.webp",
+      gallery: ["assets/projects/example-2.webp"],
+      featured: false,
+    };
 
-    expect(buoy).toBeDefined();
-    expect(buoy!.gallery?.length).toBeGreaterThan(0);
-    expect(component.imagesFor(buoy!)).toEqual([
-      buoy!.coverImageUrl,
-      ...(buoy!.gallery ?? []),
+    expect(component.imagesFor(project)).toEqual([
+      "assets/projects/example.webp",
+      "assets/projects/example-2.webp",
     ]);
   });
 });

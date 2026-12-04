@@ -25,18 +25,18 @@
                 type="button"
                 class="project-art-button"
                 [class.project-art-button--icon]="isIconPreview(imageUrl)"
-                [attr.aria-label]="'Open ' + project.title + ' artwork ' + (imageIndex + 1)"
+                [attr.aria-label]="'Open ' + project.title + ' screenshot ' + (imageIndex + 1)"
                 (click)="openImage(imageUrl, project.title)"
               >
                 <img
                   [src]="imageUrl"
-                  [alt]="project.title + ' project artwork'"
+                  [alt]="project.title + ' screenshot'"
                   (error)="onImageError(imageUrl)" />
               </button>
             }
           }
           @if (!hasVisibleImage(project)) {
-            <div class="project-art-fallback" role="img" [attr.aria-label]="project.title + ' artwork unavailable'">
+            <div class="project-art-fallback" role="img" [attr.aria-label]="project.title + ' screenshot unavailable'">
               <span aria-hidden="true">{{ project.title.slice(0, 1) }}</span>
             </div>
           }

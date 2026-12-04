@@ -55,6 +55,7 @@
 
 .site-nav__mark {
   display: grid;
+  position: relative;
   width: 2rem;
   height: 2rem;
   place-items: center;
@@ -92,15 +93,138 @@
   text-transform: uppercase;
 }
 
-.site-nav__links a:hover,
-.site-nav__links a:focus-visible,
-.site-nav__links a.is-active,
-.site-nav__social-button:hover,
-.site-nav__social-button:focus-visible,
+/* Hover language: text links wipe in an accent underline, icon buttons fill
+   with a reverse-video block, the brand lockup grows corner brackets. Each
+   animates one painted edge and never touches layout or the text transform. */
+.site-nav__links a {
+  position: relative;
+  background-image: linear-gradient(var(--site-accent), var(--site-accent));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-origin: border-box;
+  background-size: 0% 1px;
+  transition: background-size 180ms cubic-bezier(0.2, 0.8, 0.2, 1), color 180ms ease;
+}
+
+.site-nav__links a:hover:not(.is-active),
+.site-nav__links a:focus-visible:not(.is-active) {
+  background-size: 100% 1px;
+  color: var(--site-accent);
+}
+
+/* The active route owns a live edge: the 1px border strip is painted by its own
+   layer so it can breathe there without the hover underline competing for it. */
+.site-nav__links a.is-active {
+  border-color: var(--site-line);
+  border-bottom-color: transparent;
+  color: var(--site-accent);
+}
+
+.site-nav__links a.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--site-accent);
+  content: "";
+  animation: nav-live 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes nav-live {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.site-nav__actions > a,
+.theme-button {
+  position: relative;
+  isolation: isolate;
+}
+
+.site-nav__actions > a::before,
+.theme-button::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--site-accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.site-nav__actions > a:hover::before,
+.site-nav__actions > a:focus-visible::before,
+.theme-button:hover::before,
+.theme-button:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.site-nav__actions > a:hover,
+.site-nav__actions > a:focus-visible,
 .theme-button:hover,
 .theme-button:focus-visible {
-  border-color: var(--site-line);
-  color: var(--site-accent);
+  border-color: var(--site-accent);
+  color: var(--site-background);
+}
+
+.site-nav__mark::before,
+.site-nav__mark::after {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 0 solid var(--site-accent);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  scale: 0.55;
+  transition: opacity 140ms ease, scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.site-nav__mark::before {
+  top: -4px;
+  left: -4px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+  transform-origin: left top;
+}
+
+.site-nav__mark::after {
+  right: -4px;
+  bottom: -4px;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  transform-origin: right bottom;
+}
+
+.site-nav__brand:hover .site-nav__mark::before,
+.site-nav__brand:hover .site-nav__mark::after,
+.site-nav__brand:focus-visible .site-nav__mark::before,
+.site-nav__brand:focus-visible .site-nav__mark::after {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__links a,
+  .site-nav__actions > a::before,
+  .theme-button::before,
+  .site-nav__mark::before,
+  .site-nav__mark::after {
+    transition: none;
+  }
+
+  .site-nav__links a.is-active::after {
+    animation: none;
+  }
 }
 
 .site-nav__social-button {

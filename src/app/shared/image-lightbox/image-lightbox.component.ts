@@ -10,7 +10,7 @@ import { NgbModal, NgbModalRef } from "@ng-bootstrap/ng-bootstrap";
 })
 export class ImageLightboxComponent {
   imageUrl: string | null = null;
-  imageAlt = "Project artwork";
+  imageAlt = "Project screenshot";
 
   private readonly modalService = inject(NgbModal);
   private modalRef?: NgbModalRef;
@@ -18,7 +18,7 @@ export class ImageLightboxComponent {
   @ViewChild("imageModal", { static: true })
   imageModal!: TemplateRef<unknown>;
 
-  openImageModal(imageUrl: string, imageAlt = "Project artwork"): void {
+  openImageModal(imageUrl: string, imageAlt = "Project screenshot"): void {
     this.imageUrl = imageUrl;
     this.imageAlt = imageAlt;
     this.modalRef = this.modalService.open(this.imageModal, {

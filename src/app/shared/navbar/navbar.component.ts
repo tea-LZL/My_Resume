@@ -13,7 +13,6 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from "@angular/router";
 import { filter } from "rxjs";
 
-import { MagneticHoverDirective } from "../directives/magnetic-hover.directive";
 import { NavModalComponent } from "./nav-modal/nav-modal.component";
 
 @Component({
@@ -22,7 +21,6 @@ import { NavModalComponent } from "./nav-modal/nav-modal.component";
     NgClass,
     RouterLink,
     RouterLinkActive,
-    MagneticHoverDirective,
     NavModalComponent,
   ],
   templateUrl: "./navbar.component.html",

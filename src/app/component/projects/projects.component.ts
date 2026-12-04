@@ -66,7 +66,7 @@ export class ProjectsComponent {
   }
 
   openImage(url: string, projectTitle: string): void {
-    this.imageLightbox?.openImageModal(`${url}`, `${projectTitle} project artwork`);
+    this.imageLightbox?.openImageModal(`${url}`, `${projectTitle} screenshot`);
   }
 
   onImageError(imageUrl: string): void {
